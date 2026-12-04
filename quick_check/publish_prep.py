@@ -2,7 +2,7 @@
 """publish_prep.py: turn quick_out files into ready-to-send payloads.
 
 Usage:
-  python3 publish_prep.py --out STATE/quick_out [--list chase_list_export.csv]
+  python3 publish_prep.py --out STATE/quick_out --list chase_list_export.csv
 
 Writes into STATE/quick_out/publish/:
   sheets.json         one entry per tab: range to clear, range to write, values
@@ -133,7 +133,9 @@ def gmail(out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, help="STATE/quick_out")
-    ap.add_argument("--list", help="Chase List exported as CSV (slack_read_list format=csv)")
+    ap.add_argument("--list", required=True,
+                    help="Chase List exported as CSV (slack_read_list format=csv). "
+                         "Required: without it every item would look new and be added twice")
     a = ap.parse_args()
     dest = os.path.join(a.out, "publish")
     os.makedirs(dest, exist_ok=True)
